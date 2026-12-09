@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload CV - CASsys</title>
+  <link href="https://fonts.googleapis.com/css2?family=Miniver&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --white-color: white;
+      --dark-color: #252525;
+      --primary-color:#070c4a;
+      --secondary-color:#5c4afb;
+      --light-pink-color: #faf4f5;
+      --medium-gray-color:#ccc;
+
+      --font-size-s: 0.9rem;
+      --font-size-n: 1rem;
+      --font-size-m: 1.12rem;
+      --font-size-1: 1.5rem;
+      --font-size-xl: 2rem;
+      --font-size-xxl: 2.3rem;
+
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --font-weight-bold: 700;
+
+      --border-radius-s: 8px;
+      --border-radius-m: 30px;
+      --border-radius-circle: 50%;
+
+      --site-max-width: 1300px;
+    }
+
+    /* Base styles */
+    * {
+      margin:0;
+      padding:0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+    body {
+      background: var(--light-pink-color);
+      color: var(--dark-color);
+      min-height: 100vh;
+      padding-top: 80px; /* for fixed header */
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Header/Nav */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--primary-color);
+      z-index: 10;
+    }
+    nav.navbar {
+      max-width: var(--site-max-width);
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo .logo-text {
+      color: var(--white-color);
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+    }
+    ul.nav-menu {
+      display: flex;
+      gap: 10px;
+      list-style: none;
+    }
+    ul.nav-menu li a.nav-link {
+      padding: 10px 18px;
+      color: var(--white-color);
+      font-size: var(--font-size-m);
+      border-radius: var(--border-radius-m);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    ul.nav-menu li a.nav-link:hover,
+    ul.nav-menu li a.nav-link.active {
+      background: var(--secondary-color);
+      color: var(--primary-color);
+    }
+
+    /* Main container */
+    main {
+      max-width: var(--site-max-width);
+      margin: 0 auto 60px;
+      background: var(--white-color);
+      border-radius: var(--border-radius-m);
+      padding: 60px 50px;
+      box-shadow: 0 8px 24px rgb(92 74 251 / 0.3);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: var(--font-size-xxl);
+      font-weight: var(--font-weight-bold);
+      color: var(--primary-color);
+      margin-bottom: 20px;
+    }
+    p.description {
+      font-size: var(--font-size-m);
+      color: var(--medium-gray-color);
+      margin-bottom: 40px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Upload Form */
+    form.upload-form {
+      display: inline-block;
+      background: var(--light-pink-color);
+      padding: 30px 40px;
+      border-radius: var(--border-radius-m);
+      box-shadow: 0 4px 15px rgb(92 74 251 / 0.15);
+      border: 2px dashed var(--secondary-color);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      max-width: 400px;
+      width: 100%;
+      user-select: none;
+    }
+    form.upload-form:hover {
+      background-color: #e6e2ff;
+    }
+
+    /* Hide the real file input */
+    form.upload-form input[type="file"] {
+      display: none;
+    }
+
+    /* Custom label for file input */
+    form.upload-form label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: var(--secondary-color);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-1);
+      cursor: pointer;
+      gap: 15px;
+    }
+    /* Icon */
+    form.upload-form label svg {
+      width: 50px;
+      height: 50px;
+      fill: var(--secondary-color);
+      transition: transform 0.3s ease;
+    }
+    form.upload-form:hover label svg {
+      transform: scale(1.1);
+    }
+
+    /* Upload button */
+    form.upload-form button {
+      margin-top: 20px;
+      padding: 12px 40px;
+      border-radius: var(--border-radius-m);
+      border: none;
+      background-color: var(--secondary-color);
+      color: var(--white-color);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-m);
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+    form.upload-form button:hover {
+      background-color: var(--primary-color);
+    }
+
+    /* Filename display */
+    #file-name {
+      margin-top: 10px;
+      font-size: var(--font-size-m);
+      color: var(--dark-color);
+      min-height: 1.2em;
+    }
+
+    /* Success/Error messages */
+    .message {
+      margin-top: 20px;
+      font-size: var(--font-size-m);
+      font-weight: var(--font-weight-semibold);
+    }
+    .message.success {
+      color: green;
+    }
+    .message.error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="navbar section-content">
+    <a href="index.html" class="nav-logo">
+      <h2 class="logo-text">CASsys.</h2>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="members2.html" class="nav-link">Members</a></li>
+      <li><a href="service.html" class="nav-link">Service</a></li>
+      <li><a href="CV.html" class="nav-link active">CV</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1>Upload Your CV</h1>
+  <p class="description">Submit your CV to find the best job matches based on your skills and experience.</p>
+
+  <form id="uploadForm" class="upload-form" action="#" method="post" enctype="multipart/form-data">
+    <label for="cv-upload" tabindex="0">
+      <!-- Folder/Upload icon SVG -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20 6H12l-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM12 6l2 2h6v2H4V8h8z"/>
+        <path d="M12 12v4"/>
+      </svg>
+      Click here to select your CV file (PDF only)
+      <input type="file" id="cv-upload" name="cv" accept="application/pdf" required />
+    </label>
+
+    <div id="file-name"></div>
+
+    <button type="submit">Upload CV</button>
+
+    <div id="message" class="message"></div>
+  </form>
+</main>
+
+<script>
+  const fileInput = document.getElementById('cv-upload');
+  const fileNameDisplay = document.getElementById('file-name');
+  const form = document.getElementById('uploadForm');
+  const messageDiv = document.getElementById('message');
+
+  // Show filename when user selects a file
+  fileInput.addEventListener('change', () => {
+    if (fileInput.files.length > 0) {
+      fileNameDisplay.textContent = `Selected file: ${fileInput.files[0].name}`;
+      messageDiv.textContent = '';
+      messageDiv.className = 'message';
+    } else {
+      fileNameDisplay.textContent = '';
+    }
+  });
+
+  // Handle form submit
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // prevent actual form submission
+
+    if (fileInput.files.length === 0) {
+      messageDiv.textContent = 'Please select a PDF file before uploading.';
+      messageDiv.className = 'message error';
+      return;
+    }
+
+    const file = fileInput.files[0];
+
+    // Check file type for extra safety
+    if (file.type !== 'application/pdf') {
+      messageDiv.textContent = 'Invalid file type. Please upload a PDF file.';
+      messageDiv.className = 'message error';
+      return;
+    }
+
+    // You can add file size limit here if needed
+
+    // Simulate upload success (since no backend)
+    messageDiv.textContent = `Success! "${file.name}" is ready to be uploaded.`;
+    messageDiv.className = 'message success';
+
+    // Optionally reset the form after some time
+    // setTimeout(() => form.reset(), 3000);
+    // setTimeout(() => fileNameDisplay.textContent = '', 3000);
+  });
+</script>
+
+</body>
+</html>

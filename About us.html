@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>About Us - Career Assisting System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Dropdown container */
+        .dropdown {
+            width: 60%;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        /* Dropdown header */
+        .dropdown-header {
+            padding: 15px 20px;
+            background-color: #004aad;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Dropdown content (hidden by default) */
+        .dropdown-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            background-color: #f9f9f9;
+            color: #333;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        /* Active state (show content) */
+        .dropdown.active .dropdown-content {
+            max-height: 200px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!--Header/Navbar-->
+    <header>
+        <nav class="navbar section-content">
+            <a href="index.html" class="nav-logo">
+                <h2 class="logo-text">CASsys.</h2>
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="About us.html" class="nav-link">About</a></li>
+                <li class="nav-item"><a href="service.html" class="nav-link">Service</a></li>
+                <li class="nav-item"><a href="members2.html" class="nav-link">Members</a></li>
+                <li class="nav-item"><a href="CV.html" class="nav-link">CV</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-content">
+            <h1>About Us</h1>
+            <p> Our platform connects job seekers with opportunities by analyzing uploaded CVs and matching them with suitable roles.</p>
+
+            <div class="dropdown">
+                <div class="dropdown-header">
+                    Our Mission
+                    <span>▼</span>
+                </div>
+                <div class="dropdown-content">
+                    <p>We aim to help individuals find career opportunities that align with their skills and passions, not just what is on paper.</p>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <div class="dropdown-header">
+                    Our Team
+                    <span>▼</span>
+                </div>
+                <div class="dropdown-content">
+                    <p>Our hackathon team consists of talented developers, designers, business analysts, and visionaries dedicated to shaping the future of employment. We bring together diverse skills and experiences to create innovative solutions that connect job seekers with opportunities that match their true potential. With a shared passion for technology and impact, we aim to bridge the gap between talent and employers, making career growth more accessible, transparent, and efficient.
+
+</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll('.dropdown-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const dropdown = header.parentElement;
+                dropdown.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

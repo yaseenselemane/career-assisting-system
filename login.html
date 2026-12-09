@@ -1,0 +1,100 @@
+<!DOCTYPE html> 
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Login form</title>
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+        <link rel="stylesheet" href="style2.css">
+    </head>
+    <body>
+        <div class="container" id="container">
+            <div class="form-container sign-up-container">
+                <form action="#">
+                    <h1>Create Account</h1>
+                    <div class="social-container">
+                        <a href="#" class="social"><i class="ri-instagram-line"></i></a>
+                        <a href="#" class="social"><i class="ri-linkedin-fill"></i></a>
+                        <a href="#" class="social"><i class="ri-twitter-fill"></i></a>
+                    </div>
+                    <span>or use your email for registration</span>
+
+                    <div class="infield">
+                        <input type="text" placeholder="Name">
+                        <label></label>
+                    </div>
+
+                    <div class="infield">
+                        <input type="email" placeholder="Email" name="email">
+                        <label></label>
+                    </div>
+
+                    <div class="infield">
+                        <input type="password" placeholder="Password">
+                        <label></label>
+                    </div>
+                    
+                    <button><a href="dashboard.html" class="new_sign">SIGN UP</a></button>
+                     
+                </form>
+                </div>
+                <div class="form-container sign-in-container">
+                    <form aciton="#">
+                        <h1>Sign in</h1>
+                        <div class="social-container">
+                            <a href="#" class="social"><i class="ri-instagram-line"></i></a>
+                             <a href="#" class="social"><i class="ri-linkedin-fill"></i></a>
+                              <a href="#" class="social"><i class="ri-twitter-fill"></i></a>
+                        </div>
+                        <span>or use your account</span>
+                        <div class="infield">
+                            <input type="email" placeholder="Email" name="email">
+                            <label></label>
+                        </div>
+                        <div class="infield">
+                            <input type="password" placeholder="Password">
+                            <label></label>
+                        </div>
+                        <a href="#" class="forgot">Forgot your password?</a>
+                        <button><a href="dashboard.html" class="new_sign">SIGN IN</a></button>
+
+                    </form>
+            </div>
+            <div class="overlay-container" id="overlayCon">
+                <div class="overlay">
+                    <div class="overlay-panel overlay-left">
+                        <h1>Welcome Back!</h1>
+                        <p>Log in with your personal info to keep being connected</p>
+                        <button>Sign In</button>
+                    </div>
+                    <div class="overlay-panel overlay-right">
+                        <h1>Hello user!</h1>
+                        <p>Enter your personal details and lets start our journey</p>
+                        <button>SIGN UP</button>
+                    </div>
+                </div>
+                <button id="overlayBtn"></button>
+            </div>
+        </div>
+
+        <script>
+            const container = document.getElementById('container');
+            const overlayCon = document.getElementById('OverlayCon');
+            const overlayBtn = document.getElementById('overlayBtn');
+
+            overlayBtn.addEventListener('click', ()=> {
+                container.classList.toggle('right-panel-active');
+
+                overlayBtn.addEventListener('click', ()=> {
+                    container.classList.toggle('right-panel-active');
+
+                    overlayBtn.classList.remove('btnScaled');
+                    window.requestAnimationFrame(()=>{
+                        overlayBtn.classList.add('btnScaled')
+                    })
+                })
+            } )
+        </script>
+
+    </body>
+</html>
